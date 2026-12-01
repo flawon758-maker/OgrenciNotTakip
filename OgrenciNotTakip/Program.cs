@@ -12,7 +12,8 @@
                 Console.WriteLine("1 - Ders Ekle");
                 Console.WriteLine("2 - Dersleri Listele");
                 Console.WriteLine("3 - GNO Hesapla");
-                Console.WriteLine("4 - Çıkış");
+                Console.WriteLine("4 - Ders Sil");
+                Console.WriteLine("5 - Çıkış");
                 Console.WriteLine("Seçiminiz : ");
 
                 string secim = Console.ReadLine() ?? "";
@@ -31,12 +32,16 @@
                 }
                 else if (secim == "4")
                 {
+                    DersSil(dersler);
+                }
+                else if (secim == "5")
+                {
                     Console.WriteLine("Çıkış Yapılıyor .....");
                     break;
                 }
                 else
                 {
-                    Console.WriteLine("Geçersiz seçim! Lütfen 1,2,3 veya 4 girin");
+                    Console.WriteLine("Geçersiz seçim! Lütfen 1 ila 5 arasında bir seçim yapın.");
                 }
             }
         }
@@ -77,25 +82,46 @@
                 Console.WriteLine($"{i + 1}. {d.Ad} | Kredi: {d.Kredi} | Vize: {d.Vize} | Final: {d.Final} | Ort: {d.OrtalamaHesapla():F2} | Harf Notu: {d.HarfNotuKatsayisi()}");
             }
         }
-            static void GnoHesapla(List<Ders> dersler)
+        static void GnoHesapla(List<Ders> dersler)
+        {
+            if (dersler.Count == 0)
             {
-                if (dersler.Count == 0)
-                {
-                    Console.WriteLine("\n Gno Hesaplanamaz. Henüz kayıtlı ders yok.");
-                    return;
-                }
-                double toplamKredi = 0;
-                double toplamPuan = 0;
-                for (int i = 0; i < dersler.Count; i++)
-                {
-                    toplamPuan += dersler[i].HarfNotuKatsayisi() * dersler[i].Kredi;
-                    toplamKredi += dersler[i].Kredi;
-                }
-                double gno = toplamPuan / toplamKredi;
-                Console.WriteLine($"Toplam Kredi: {toplamKredi}");
-                Console.WriteLine($"Genel Not Ortalmanız (GNO): {gno:F2} / 4.00");  
+                Console.WriteLine("\n Gno Hesaplanamaz. Henüz kayıtlı ders yok.");
+                return;
+            }
+            double toplamKredi = 0;
+            double toplamPuan = 0;
+            for (int i = 0; i < dersler.Count; i++)
+            {
+                toplamPuan += dersler[i].HarfNotuKatsayisi() * dersler[i].Kredi;
+                toplamKredi += dersler[i].Kredi;
+            }
+            double gno = toplamPuan / toplamKredi;
+            Console.WriteLine($"Toplam Kredi: {toplamKredi}");
+            Console.WriteLine($"Genel Not Ortalmanız (GNO): {gno:F2} / 4.00");
+        }
+        static void DersSil(List<Ders> dersler)
+        {
+            if (dersler.Count == 0)
+            {
+                Console.WriteLine("\nSilinecek kayıtlı ders yok.");
+                return;
+            }
+            DersleriListele(dersler);
+            Console.WriteLine("\nSilmek istediğiniz dersin numarasını girin:");
+            int numara = Convert.ToInt32(Console.ReadLine());
+            if (numara >= 1 && numara <= dersler.Count)
+            {
+                string silinenDers = dersler[numara - 1].Ad;
+                dersler.RemoveAt(numara - 1);
+                Console.WriteLine($"\n{silinenDers} dersi silindi.");
+            }
+            else
+            {
+                Console.WriteLine("\nGeçersiz ders numarası.");
             }
         }
     }
+}
 
 
